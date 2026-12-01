@@ -1,11 +1,5 @@
 #### [Problem Sites](../LINKS.md) — competitive programming judges and problem archives
 
-[<a name="content">Content</a>](#content)
-:-
-[Code Forces](#code-forces)
-[Leet Code](#leet-code)
-[SPOJ](#spoj)
-
 ## [<a name="code-forces">Code Forces</a>](#code-forces)
 
 See [Codeforces Problems](code-forces/README.md) for the full problem list.

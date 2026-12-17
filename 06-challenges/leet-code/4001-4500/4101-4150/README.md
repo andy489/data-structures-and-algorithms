@@ -1,0 +1,9 @@
+[Back to LeetCode](../../README.md)
+
+## LeetCode 4101–4150
+
+N|Problem|Difficulty|Statement|Solution|Code
+:-|:-|:-:|:-:|:-:|-:
+4102|[Count Valid Substrings I](https://leetcode.com/problems/count-valid-substrings-i/)|Medium|[Problem](4102-count-valid-substrings-i/4102-count-valid-substrings-i-problem.md)|[Solution](4102-count-valid-substrings-i/4102-count-valid-substrings-i-solution.md)|[.java](4102-count-valid-substrings-i/4102-count-valid-substrings-i.java) [.js](4102-count-valid-substrings-i/4102-count-valid-substrings-i.js) [.py](4102-count-valid-substrings-i/4102-count-valid-substrings-i.py)
+4118|[Minimum Operations to Make Mountain Array I](https://leetcode.com/problems/minimum-operations-to-make-mountain-array-i/)|Medium|[Problem](4118-minimum-operations-to-make-mountain-array-i/4118-minimum-operations-to-make-mountain-array-i-problem.md)|[Solution](4118-minimum-operations-to-make-mountain-array-i/4118-minimum-operations-to-make-mountain-array-i-solution.md)|[.java](4118-minimum-operations-to-make-mountain-array-i/4118-minimum-operations-to-make-mountain-array-i.java) [.js](4118-minimum-operations-to-make-mountain-array-i/4118-minimum-operations-to-make-mountain-array-i.js) [.py](4118-minimum-operations-to-make-mountain-array-i/4118-minimum-operations-to-make-mountain-array-i.py)
+4119|[Minimum Set Bits in a Valid Integer](https://leetcode.com/problems/minimum-set-bits-in-a-valid-integer/)|Hard|[Problem](4119-minimum-set-bits-in-a-valid-integer/4119-minimum-set-bits-in-a-valid-integer-problem.md)|[Solution](4119-minimum-set-bits-in-a-valid-integer/4119-minimum-set-bits-in-a-valid-integer-solution.md)|[.java](4119-minimum-set-bits-in-a-valid-integer/4119-minimum-set-bits-in-a-valid-integer.java) [.js](4119-minimum-set-bits-in-a-valid-integer/4119-minimum-set-bits-in-a-valid-integer.js) [.py](4119-minimum-set-bits-in-a-valid-integer/4119-minimum-set-bits-in-a-valid-integer.py)

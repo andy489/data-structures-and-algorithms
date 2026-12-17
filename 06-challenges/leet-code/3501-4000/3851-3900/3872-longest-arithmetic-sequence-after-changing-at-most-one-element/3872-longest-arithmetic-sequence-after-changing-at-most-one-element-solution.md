@@ -1,27 +1,29 @@
-# Solution: 3872. Longest Arithmetic Sequence After Changing At Most One Element
+# 3872. Longest Arithmetic Sequence After Changing At Most One Element — Solution
 
-## Approach
+**Difficulty:** Medium
+**Link:** https://leetcode.com/problems/longest-arithmetic-sequence-after-changing-at-most-one-element/
 
-Use dynamic programming with two arrays:
-- `dp0[i]` = length of longest arithmetic subarray ending at index `i` with **no** changes used
-- `dp1[i]` = length of longest arithmetic subarray ending at index `i` with **one** change used
+---
 
-For each index `i >= 2`, compute differences:
-- `d1 = nums[i] - nums[i-1]` (last diff)
-- `d2 = nums[i-1] - nums[i-2]` (second last diff)
-- `d3 = nums[i] - nums[i-2]` (what the diff would be if nums[i-1] is replaced)
+## Solution: Prefix/Suffix Runs — O(n) time, O(n) space
 
-Transitions:
-- If `d1 == d2`: `dp0[i] = dp0[i-1] + 1`, `dp1[i] = dp1[i-1] + 1`
-- If `d1 != d2`: `dp0[i] = 2`, `dp1[i] = dp0[i-1] + 1` (replace nums[i-1] to fit d1 from d2 context, or keep it)
-- Also check if replacing nums[i] fits: `dp1[i] = max(dp1[i], 2)`
-- If `d3 == 2 * d1` or related: consider replacing middle element
+**Idea:** The replaced element `nums[i]` splits the final subarray into a part ending at `i - 1` and a part starting at `i + 1`. Precompute the longest arithmetic run ending at each index (`left`) and starting at each index (`right`), then try every `i` as the replaced element.
 
-The key insight: when differences mismatch, we can either replace nums[i] (chain continues from dp0[i-1] with 1 edit), or replace nums[i-1] to match the previous sequence (dp0[i-2] + 2 if d3 == 2*d2).
+**Algorithm:**
+1. `left[i]` = longest arithmetic subarray ending at `i` (`left[0] = 1`, `left[1] = 2`; extend by one when the last two differences match, otherwise reset to `2`).
+2. `right[i]` = the mirror image, computed right to left.
+3. Start with `max(left, right)` (no replacement needed).
+4. For each `i`, consider replacing `nums[i]`:
+   - **Extend left:** `left[i - 1] + 1` — `nums[i]` is set to continue the run ending at `i - 1`.
+   - **Extend right:** `right[i + 1] + 1` — `nums[i]` is set to continue the run starting at `i + 1`.
+   - **Join both sides:** the common difference must be `d = (nums[i + 1] - nums[i - 1]) / 2`, so `nums[i + 1] - nums[i - 1]` must be even (the replacement must be an integer). The left part has length `left[i - 1]` if its difference equals `d`, otherwise just `1` (only `nums[i - 1]`); likewise for the right part. Candidate: `l + r + 1`.
+5. Return the maximum.
 
-Track maximum over all dp values, and the answer includes edge cases where the entire array can be one arithmetic sequence.
+For `[9,7,5,10,1]`, replacing index 3: `d = (1 - 5) / 2 = -2`, left run `[9,7,5]` has difference `-2` (length 3), right part is just `[1]` (length 1) → `3 + 1 + 1 = 5`.
 
-## Complexity
+**Complexity:**
 
-- **Time:** O(n)
-- **Space:** O(1) (rolling variables)
+| | |
+|---|---|
+| Time | O(n) — three linear passes |
+| Space | O(n) — `left` and `right` arrays |

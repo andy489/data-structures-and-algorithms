@@ -1,6 +1,6 @@
 # https://leetcode.com/problems/traffic-signal-color/
 class Solution:
-    def trafficSignalColor(self, timer: int) -> str:
+    def trafficSignal(self, timer: int) -> str:
         if timer == 0:
             return "Green"
         elif timer == 30:

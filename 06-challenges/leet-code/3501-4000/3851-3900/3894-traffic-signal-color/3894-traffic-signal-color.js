@@ -3,7 +3,7 @@
  * @param {number} timer
  * @return {string}
  */
-var trafficSignalColor = function(timer) {
+var trafficSignal = function(timer) {
     if (timer === 0) {
         return "Green";
     } else if (timer === 30) {

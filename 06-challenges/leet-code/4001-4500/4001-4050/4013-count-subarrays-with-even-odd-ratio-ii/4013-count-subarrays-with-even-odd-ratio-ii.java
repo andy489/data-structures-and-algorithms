@@ -1,0 +1,34 @@
+// https://leetcode.com/problems/count-subarrays-with-even-odd-ratio-ii/
+
+// Solution: Prefix Sums + Fenwick Tree — O(n log n) time, O(n) space
+class Solution {
+    public long countRatioSubarrays(int[] nums, int a, int b) {
+        int n = nums.length;
+        long[] prefix = new long[n + 1];
+        for (int i = 0; i < n; i++) {
+            prefix[i + 1] = prefix[i] + (nums[i] % 2 == 0 ? b : -a);
+        }
+        long[] sorted = prefix.clone();
+        Arrays.sort(sorted);
+        int m = 0;
+        for (int i = 0; i <= n; i++) {
+            if (i == 0 || sorted[i] != sorted[i - 1]) {
+                sorted[m++] = sorted[i];
+            }
+        }
+        int[] tree = new int[m + 1];
+        long count = 0;
+        for (int j = 0; j <= n; j++) {
+            int rank = Arrays.binarySearch(sorted, 0, m, prefix[j]) + 1;
+            int less = 0; // earlier prefixes strictly smaller than prefix[j]
+            for (int k = rank - 1; k > 0; k -= k & -k) {
+                less += tree[k];
+            }
+            count += j - less; // earlier prefixes >= prefix[j]
+            for (int k = rank; k <= m; k += k & -k) {
+                tree[k]++;
+            }
+        }
+        return count;
+    }
+}
